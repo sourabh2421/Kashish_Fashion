@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useRef } from 'react';
+import React, { useRef, useEffect } from 'react';
 import Link from 'next/link';
 import Button from '@/components/ui/Button';
 import { useGSAP } from '@gsap/react';
@@ -11,6 +11,33 @@ export default function Hero() {
   const headlineRef = useRef<HTMLHeadingElement>(null);
   const subtextRef = useRef<HTMLParagraphElement>(null);
   const ctaRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  // Guarantee iOS Safari & Mobile Chrome autoplay loop
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    video.muted = true;
+    video.defaultMuted = true;
+    video.playsInline = true;
+
+    const attemptPlay = () => {
+      const playPromise = video.play();
+      if (playPromise !== undefined) {
+        playPromise.catch(() => {
+          // If iOS low power mode or browser policy pauses it, retry on user interaction
+          const handleTouch = () => {
+            video.play().catch(() => {});
+            window.removeEventListener('touchstart', handleTouch);
+          };
+          window.addEventListener('touchstart', handleTouch, { once: true });
+        });
+      }
+    };
+
+    attemptPlay();
+  }, []);
 
   useGSAP(
     () => {
@@ -47,13 +74,16 @@ export default function Hero() {
 
   return (
     <section ref={containerRef} className="relative w-full min-h-[85vh] flex items-center justify-center overflow-hidden border-b border-gold/30 bg-maroon text-ivory">
-      {/* Background Video (Experiment) */}
+      {/* Background Video (iOS Safari & Mobile Autoplay Optimized) */}
       <div className="absolute inset-0 z-0 overflow-hidden">
         <video
+          ref={videoRef}
           autoPlay
           loop
           muted
           playsInline
+          preload="auto"
+          aria-hidden="true"
           className="w-full h-full object-cover opacity-50 filter brightness-95 contrast-105 pointer-events-none"
         >
           <source src="/A_luxury_Indian_bridal_boutiqu.mp4" type="video/mp4" />
