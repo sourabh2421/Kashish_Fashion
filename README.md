@@ -1,36 +1,35 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Kashish Fashion
+
+A front-end e-commerce storefront for a luxury Indian bridal and haute-couture label — bridal lehengas, festive wear, party wear, and sarees — built with Next.js and TypeScript.
+
+This is a front-end build: the product catalogue is local data, cart and auth state are persisted client-side with Zustand, and checkout/auth are simulated in the UI.
+
+## Features
+
+- Home page with animated GSAP hero, category tiles, live-sale banner, new arrivals and newsletter signup
+- Collection page with category filtering and sorting by price or rating
+- Product detail pages with gallery, quantity stepper, accordions and recommendations
+- Cart drawer persisted across reloads (Zustand persist)
+- Checkout page with simulated order-placement flow
+- Auth modal UI (phone-OTP, email, Google — simulated)
+
+## Tech Stack
+
+- Next.js 16 (App Router), React 19, TypeScript
+- Tailwind CSS 4
+- Zustand, GSAP
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+git clone https://github.com/sourabh2421/Kashish_Fashion.git
+cd Kashish_Fashion
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Author
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Sourabh Singh — [github.com/sourabh2421](https://github.com/sourabh2421)
